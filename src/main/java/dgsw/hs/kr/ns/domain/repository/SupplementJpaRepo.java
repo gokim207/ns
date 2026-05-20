@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface SupplementRepo extends JpaRepository<Supplement, Long> {
+public interface SupplementJpaRepo extends JpaRepository<Supplement, Long> {
     List<Supplement> findByUser(User user);
 
     Optional<Supplement> findByIdAndUser(Long id, User user);

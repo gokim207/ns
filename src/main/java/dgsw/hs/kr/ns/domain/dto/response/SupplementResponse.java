@@ -1,4 +1,4 @@
-package dgsw.hs.kr.ns.domain.dto.request;
+package dgsw.hs.kr.ns.domain.dto.response;
 
 import dgsw.hs.kr.ns.domain.entity.Supplement;
 import lombok.AllArgsConstructor;
@@ -25,6 +25,7 @@ public class SupplementResponse {
                 .stockQuantity(supplement.getStockQuantity())
                 .dosePerIntake(supplement.getDosePerIntake())
                 .alertThreshold(supplement.getAlertThreshold())
+//                .lowStock(supplement.isLowStock())
                 .build();
     }
 

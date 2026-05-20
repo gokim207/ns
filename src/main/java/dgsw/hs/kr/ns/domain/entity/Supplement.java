@@ -64,4 +64,13 @@ public class Supplement {
         this.dosePerIntake = dosePerIntake;
         this.alertThreshold = alertThreshold;
     }
+
+    public void update(String name, String manufacturer,
+                       int stockQuantity, int dosePerIntake, int alertThreshold) {
+        this.name = name;
+        this.manufacturer = manufacturer;
+        this.stockQuantity = stockQuantity;
+        this.dosePerIntake = dosePerIntake;
+        this.alertThreshold = alertThreshold;
+    }
 }
