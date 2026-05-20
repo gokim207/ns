@@ -1,5 +1,6 @@
 package dgsw.hs.kr.ns.domain.service;
 
+import dgsw.hs.kr.ns.domain.dto.request.SignUpRequest;
 import dgsw.hs.kr.ns.domain.entity.User;
 import dgsw.hs.kr.ns.domain.entity.enums.UserRole;
 import dgsw.hs.kr.ns.domain.repository.UserJpaRepo;
