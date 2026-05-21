@@ -73,4 +73,15 @@ public class Supplement {
         this.dosePerIntake = dosePerIntake;
         this.alertThreshold = alertThreshold;
     }
+
+    public void deductStock() {
+        if (this.stockQuantity < this.dosePerIntake) {
+            throw new IllegalStateException("재고가 부족합니다.");
+        }
+        this.stockQuantity -= this.dosePerIntake;
+    }
+
+    public boolean isLowStock() {
+        return this.stockQuantity <= this.alertThreshold;
+    }
 }

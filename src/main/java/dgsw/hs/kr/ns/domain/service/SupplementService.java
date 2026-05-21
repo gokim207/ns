@@ -100,6 +100,6 @@ public class SupplementService {
 
     public Supplement getSupplementOrThrow(Long supplementId, User user) {
         return supplementRepo.findByIdAndUser(supplementId, user)
-                .orElseThrow(() -> new IllegalArgumentException("존재하지 않거나 접근 권한이 없는 영양제입니다."));
+                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 영양제입니다."));
     }
 }
