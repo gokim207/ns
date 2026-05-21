@@ -9,13 +9,15 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
+
 @Service
 @RequiredArgsConstructor
 public class AuthService {
 
     private final UserJpaRepo userJpaRepo;
     private final PasswordEncoder passwordEncoder;
-    private final TokenProvider jwtTokenProvider;
+    private final TokenProvider tokenProvider;
 
     public TokenResponse login(LoginRequest request) {
         User user = userJpaRepo.findByEmail(request.getEmail())
@@ -25,8 +27,8 @@ public class AuthService {
             throw new IllegalArgumentException("이메일 또는 비밀번호가 올바르지 않습니다.");
         }
 
-        String accessToken = jwtTokenProvider.generateAccessToken(user.getEmail());
-        String refreshToken = jwtTokenProvider.generateRefreshToken(user.getEmail());
+        String accessToken = tokenProvider.generateToken(user, Duration.ofMinutes(30));
+        String refreshToken = tokenProvider.generateToken(user, Duration.ofDays(7));
 
         return TokenResponse.builder()
                 .accessToken(accessToken)
