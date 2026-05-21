@@ -23,7 +23,7 @@ import java.util.List;
 public class IntakeService {
 
     private final IntakeLogJpaRepo intakeLogRepository;
-    private final IntakeScheduleJpaRepo intakeScheduleRepository;
+    private final IntakeScheduleJpaRepo intakeScheduleJpaRepo;
     private final SupplementService supplementService;
     private final UserService userService;
 
@@ -33,7 +33,7 @@ public class IntakeService {
         LocalDate today = LocalDate.now();
 
         List<IntakeSchedule> schedules =
-                intakeScheduleRepository.findByUserIdAndSlot(user.getId(), slot);
+                intakeScheduleJpaRepo.findByUserIdAndSlot(user.getId(), slot);
 
         return schedules.stream()
                 .map(schedule -> {
