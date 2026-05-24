@@ -35,4 +35,22 @@ public class AuthService {
                 .refreshToken(refreshToken)
                 .build();
     }
+
+    public TokenResponse reissue(String refreshToken) {
+        if (!tokenProvider.validToken(refreshToken)) {
+            throw new IllegalArgumentException("유효하지 않은 리프레시 토큰입니다.");
+        }
+
+        String email = tokenProvider.getSubject(refreshToken);
+        User user = userJpaRepo.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 유저입니다."));
+
+        String newAccessToken = tokenProvider.generateToken(user, Duration.ofMinutes(30));
+        String newRefreshToken = tokenProvider.generateToken(user, Duration.ofDays(7));
+
+        return TokenResponse.builder()
+                .accessToken(newAccessToken)
+                .refreshToken(newRefreshToken)
+                .build();
+    }
 }
