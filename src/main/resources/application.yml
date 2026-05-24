@@ -15,6 +15,6 @@ spring:
       enabled: true
 jwt:
   issuer: dgsw@gmail.com
-  secret_key: 5H03vXlcikVwCnnD0b27j8UIbdDLJihAlJQ0GKxYCxA=
-  access_expiration_minutes: 15
-  refresh_expiration_days: 14
+  secret-key: 5H03vXlcikVwCnnD0b27j8UIbdDLJihAlJQ0GKxYCxA=
+  access-expiration-minutes: 15
+  refresh-expiration-days: 14
